@@ -1,5 +1,4 @@
 import { useState, useRef } from "react";
-import type { ChangeEvent, FormEvent } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import "./App.css";
 
@@ -28,34 +27,53 @@ function App() {
   const reasonRef = useRef<HTMLTextAreaElement>(null);
 
   // Controlled Submit
-  const handleControlledSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const data: FeedbackData = { StudentName: studentName, StudentID: studentID, BookTitle: bookTitle, Author: author, Reason: reason };
-    setSubmittedData(data);
-    setStudentName(""); setStudentID(""); setBookTitle(""); setAuthor(""); setReason("");
-  };
+ const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
 
-  // Uncontrolled Submit
-  const handleUncontrolledSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (studentNameRef.current && studentIDRef.current && bookTitleRef.current && authorRef.current && reasonRef.current) {
-      const data: FeedbackData = {
-        StudentName: studentNameRef.current.value,
-        StudentID: studentIDRef.current.value,
-        BookTitle: bookTitleRef.current.value,
-        Author: authorRef.current.value,
-        Reason: reasonRef.current.value,
-      };
-      console.log("Uncontrolled Form Data:", data);
-      alert("Check the console for submitted data.");
-    }
-  };
+  // If controlled form has values, use it
+  if (studentName || studentID || bookTitle || author || reason) {
+    const data: FeedbackData = {
+      StudentName: studentName,
+      StudentID: studentID,
+      BookTitle: bookTitle,
+      Author: author,
+      Reason: reason,
+    };
+
+    setSubmittedData(data);
+
+    setStudentName("");
+    setStudentID("");
+    setBookTitle("");
+    setAuthor("");
+    setReason("");
+
+  } else if (
+    studentNameRef.current &&
+    studentIDRef.current &&
+    bookTitleRef.current &&
+    authorRef.current &&
+    reasonRef.current
+  ) {
+
+    const data: FeedbackData = {
+      StudentName: studentNameRef.current.value,
+      StudentID: studentIDRef.current.value,
+      BookTitle: bookTitleRef.current.value,
+      Author: authorRef.current.value,
+      Reason: reasonRef.current.value,
+    };
+
+    console.log("Uncontrolled Form Data:", data);
+    alert("Check console for submitted data.");
+  }
+};
 
   return (
     <Router>
 
       <Routes>
-        {/* Home Page */}
+        {/**/}
         <Route
           path="/"
           element={
@@ -75,7 +93,7 @@ function App() {
                 {/* Controlled Form */}
                 <div className="col-lg-6 mb-5">
                   <h2>Controlled Form</h2>
-                  <form onSubmit={handleControlledSubmit}>
+                  <form onSubmit={handleSubmit}>
                     <div>
                       <label>Student Name:</label><br />
                       <input type="text" value={studentName} onChange={(e) => setStudentName(e.target.value)} />
@@ -114,9 +132,9 @@ function App() {
                 <hr />
 
                 {/* Uncontrolled Form */}
-                <div className="col-lg-6 mb-5">
-                  <h2>Uncontrolled Form</h2>
-                  <form onSubmit={handleUncontrolledSubmit}>
+<div className="col-lg-6 mb-5">
+  <h2>Uncontrolled Form</h2>
+  <form onSubmit={handleSubmit}>
                     <div>
                       <label>Student Name:</label><br />
                       <input type="text" ref={studentNameRef} />
@@ -146,7 +164,7 @@ function App() {
           }
         />
 
-        {/* Redirect unknown paths to home */}
+        {/**/}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
