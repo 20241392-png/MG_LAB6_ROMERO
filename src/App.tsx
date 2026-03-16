@@ -77,16 +77,7 @@ function App() {
         <Route
           path="/"
           element={
-            <div
-              style={{
-                minHeight: "100vh",
-                background: "linear-gradient(to bottom, #6666a8, #c4d0e0)",
-                color: "white",
-                fontFamily: "Arial, Helvetica, sans-serif",
-                textAlign: "center",
-                padding: "40px",
-              }}
-            >
+             <div style={{ padding: "40px", fontFamily: "Arial" }}>
               <h1>Library Book Request Form</h1>
 
               <div className="row">
